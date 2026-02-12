@@ -1,0 +1,45 @@
+:root {
+  --color-void: #000000;
+  --color-gold: #FFD700;
+  --color-neon-violet: #9D00FF;
+  --color-cyan: #00FFFF;
+  --font-main: 'Inter', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-void);
+  font-family: var(--font-main);
+  color: var(--color-gold);
+  overflow: hidden;
+  /* Full screen 3D app */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neon-violet);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyan);
+}
+
+/* Lens UI Glassmorphism */
+.lens-panel {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-gold);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+  color: #fff;
+}
