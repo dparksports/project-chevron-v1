@@ -3,6 +3,7 @@ export interface HologramMetadata {
     constraints?: string[];
     braids?: string[]; // Links to other nodes
     description?: string;
+    color?: string;
 }
 
 export interface GalaxyNode {
@@ -19,6 +20,8 @@ export interface GalaxyNode {
     vx?: number;
     vy?: number;
     vz?: number;
+    sigil?: string;
+    color?: string;
 }
 
 export interface GalaxyLink {

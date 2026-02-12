@@ -1,73 +1,61 @@
-# React + TypeScript + Vite
+# ∴ Mychevron
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## The Holographic Principle
+**"As above, so below."**
 
-Currently, two official plugins are available:
+This codebase is not a static tree of files. It is a **living hologram**.
+Every module, every function, and every variable is a fragment of the whole, containing the pattern of the entire system within its structure.
+We do not build "features". We manifest **invariants** in spatial dimensions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Fractal Modularity (The Neteru)
+The architecture is a constellation of **Neteru** (Divine Principles), each occupying a specific coordinate in the semantic vector space.
 
-## React Compiler
+### 𓈗 The Input Stream (Nun)
+**Vector**: `[-50, 0, 0]` | **Function**: *The Primeval Waters*
+The raw, chaotic influx of data. Read-only. The source of all potential.
+> "Ingest the Chaos."
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 𓋹 The Filter Core (Ankh)
+**Vector**: `[-25, 0, 0]` | **Function**: *The Breath of Life*
+Spectral gating. It separates the signal (human breath) from the noise (dead static).
+> "Filter the Dead Noise."
 
-## Expanding the ESLint configuration
+### 𓋴 The Union Core (Sema)
+**Vector**: `[-15, 0, 0]` | **Function**: *The Synchronization*
+The binding of streams. Aligns time-series data into a single, cohesive truth.
+> "Bind the Streams."
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 𓆄 The Judgment Hall (Ma'at)
+**Vector**: `[-5, 0, 0]` | **Function**: *The Final Gate*
+Weighs the output against the ground truth. Enforces the laws of reality.
+> "Weigh the Heart."
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### ☾ The Recursion Core (Violet Crescent)
+**Vector**: `[-15, 10, 0]` | **Function**: *The Feedback Loop*
+Folds the linear flow into a circle, allowing the system to learn and tune itself.
+> "Fold the line into a circle."
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Spatial Invariants (The Ma'at)
+These are not guidelines. They are laws of physics within this universe.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1.  **The River Flows One Way**: No circular dependencies.
+2.  **The Hologram is Complete**: Every module MUST have a `_HOLOGRAM.md` defining its spatial properties.
+3.  **Purity Over Speed**: Trust the compiler. Side effects are forbidden outside the IO boundary.
+4.  **No Magic Numbers**: All constants must be named and consecrated.
+
+## The Codex
+To view the true shape of this system, ignite the **Project Chevron Codex**.
+Run the visualizer to see the nodes in their proper 3D alignment.
+
+```bash
+cd project-chevron-codex
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Genesis (Setup)
+To instantiate this reality on your local machine:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```

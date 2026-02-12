@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Stars } from '@react-three/drei';
 import { GalaxyGraph } from './components/Galaxy/GalaxyGraph';
 import { HUD } from './components/UI/HUD';
 import { GalaxyNode } from './types';
@@ -23,19 +21,11 @@ function App() {
 
       <HUD node={hoveredNode} />
 
-      <Canvas camera={{ position: [0, 0, 100], fov: 60 }}>
-        <fog attach="fog" args={['#0a0a0f', 50, 400]} />
-        <ambientLight intensity={0.2} />
-        <pointLight position={[100, 100, 100]} intensity={1} />
-        <Stars radius={300} depth={50} count={5000} factor={4} saturation={0} fade speed={0.5} />
-        <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
-
-        <GalaxyGraph
-          owner={owner}
-          repo={repo}
-          onNodeHover={setHoveredNode}
-        />
-      </Canvas>
+      <GalaxyGraph
+        owner={owner}
+        repo={repo}
+        onNodeHover={setHoveredNode}
+      />
     </div>
   );
 }

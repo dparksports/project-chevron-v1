@@ -12,7 +12,7 @@ export class GithubService {
             const response = await this.octokit.request('GET /repos/{owner}/{repo}/git/trees/{tree_sha}?recursive=1', {
                 owner,
                 repo,
-                tree_sha: 'main', // Defaulting to main, could be parametrized
+                tree_sha: 'master', // Defaulting to master, could be parametrized
             });
             return response.data.tree;
         } catch (error) {
@@ -27,6 +27,7 @@ export class GithubService {
                 owner,
                 repo,
                 path,
+                ref: 'master', // Ensure we fetch from master
                 mediaType: {
                     format: 'raw',
                 },

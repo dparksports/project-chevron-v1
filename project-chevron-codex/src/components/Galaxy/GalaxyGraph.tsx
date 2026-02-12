@@ -17,7 +17,46 @@ export const GalaxyGraph: React.FC<GalaxyGraphProps> = ({ owner, repo, onNodeHov
     const fgRef = useRef<any>();
     const [graphData, setGraphData] = useState<GalaxyData>({ nodes: [], links: [] });
 
+    // Live Data FETCHING ENABLED
+
+
+
+
     useEffect(() => {
+        // Add Lighting & Camera
+        if (fgRef.current) {
+            const scene = fgRef.current.scene();
+
+            // Lights
+            const ambient = new THREE.AmbientLight(0xffffff, 1.5);
+            scene.add(ambient);
+            const point = new THREE.PointLight(0xffffff, 1);
+            point.position.set(10, 10, 10);
+            scene.add(point);
+
+            // Fog
+            scene.fog = new THREE.Fog('#0a0a0f', 50, 400);
+
+            // Stars
+            const starGeometry = new THREE.BufferGeometry();
+            const starsCount = 5000;
+            const posArray = new Float32Array(starsCount * 3);
+            for (let i = 0; i < starsCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 600;
+            }
+            starGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const starMaterial = new THREE.PointsMaterial({
+                size: 0.2,
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.8
+            });
+            const starMesh = new THREE.Points(starGeometry, starMaterial);
+            scene.add(starMesh);
+
+            fgRef.current.cameraPosition({ x: 0, y: 0, z: 50 });
+        }
+
         const fetchData = async () => {
             try {
                 const tree = await githubService.fetchRepoTree(owner, repo);
@@ -102,6 +141,9 @@ export const GalaxyGraph: React.FC<GalaxyGraphProps> = ({ owner, repo, onNodeHov
                     const node = pathMap.get(res.path);
                     if (node) {
                         node.metadata = res.metadata;
+                        // Apply metadata to node visual properties
+                        if (node.metadata?.sigil) node.sigil = node.metadata.sigil;
+                        if (node.metadata?.color) node.color = node.metadata.color;
                     }
                 });
 
@@ -118,7 +160,7 @@ export const GalaxyGraph: React.FC<GalaxyGraphProps> = ({ owner, repo, onNodeHov
         const obj = new THREE.Group();
 
         // Check for Sigil
-        if (node.metadata?.sigil) {
+        if (node.sigil) {
             // Render Sigil
             // Using @react-three/drei Text is tricky inside vanilla THREE callback
             // force-graph-3d expects a THREE.Object3D. 
@@ -135,7 +177,7 @@ export const GalaxyGraph: React.FC<GalaxyGraphProps> = ({ owner, repo, onNodeHov
                 ctx.font = '40px Courier';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(node.metadata.sigil, 32, 32);
+                ctx.fillText(node.sigil, 32, 32);
             }
             const texture = new THREE.CanvasTexture(canvas);
             const material = new THREE.SpriteMaterial({ map: texture, transparent: true });
@@ -157,7 +199,7 @@ export const GalaxyGraph: React.FC<GalaxyGraphProps> = ({ owner, repo, onNodeHov
             // Sphere (Star)
             const geom = new THREE.SphereGeometry(node.id === 'root' ? 6 : 3, 32, 32);
             const mat = new THREE.MeshStandardMaterial({
-                color: '#ffdf00', // Gold
+                color: node.color || '#ffdf00', // Gold
                 emissive: '#ffaa00',
                 emissiveIntensity: 0.5,
                 roughness: 0.2,
@@ -168,7 +210,7 @@ export const GalaxyGraph: React.FC<GalaxyGraphProps> = ({ owner, repo, onNodeHov
             // Cube (Planet)
             const geom = new THREE.BoxGeometry(1.5, 1.5, 1.5);
             const mat = new THREE.MeshStandardMaterial({
-                color: '#7df9ff', // Cyan
+                color: node.color || '#7df9ff', // Cyan
                 transparent: true,
                 opacity: 0.6,
                 wireframe: false
@@ -203,6 +245,7 @@ export const GalaxyGraph: React.FC<GalaxyGraphProps> = ({ owner, repo, onNodeHov
                 );
             }}
             onNodeHover={(node) => onNodeHover(node ? (node as GalaxyNode) : null)}
+
         />
     );
 };
