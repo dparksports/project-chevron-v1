@@ -59,3 +59,9 @@ To instantiate this reality on your local machine:
 npm install
 npm run dev
 ```
+
+---
+
+Copyright © 2026 Dan Park.
+Released under the [Apache License 2.0](LICENSE).
+Made with ❤️ in California.
